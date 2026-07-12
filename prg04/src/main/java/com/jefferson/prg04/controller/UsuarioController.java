@@ -6,6 +6,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import java.util.Optional;
+
 
 import java.util.List;
 
@@ -33,6 +35,17 @@ public class UsuarioController {
     public ResponseEntity<List<Usuario>> findAll() {
         return ResponseEntity.status(HttpStatus.OK)
                 .body(usuarioService.findAll());
+    }
+
+    /**
+     * Busca um usuário pelo ID.
+     * GET http://localhost:8080/usuarios/find/1
+     */
+    @GetMapping(path = "/find/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Usuario> findById(@PathVariable Long id) {
+        return usuarioService.findById(id)
+                .map(usuario -> ResponseEntity.status(HttpStatus.OK).body(usuario))
+                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 
     /**

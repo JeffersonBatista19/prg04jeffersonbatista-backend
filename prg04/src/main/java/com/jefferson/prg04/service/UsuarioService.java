@@ -3,6 +3,7 @@ package com.jefferson.prg04.service;
 import com.jefferson.prg04.model.Usuario;
 import com.jefferson.prg04.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
+import java.util.Optional;
 
 import java.util.List;
 
@@ -27,6 +28,14 @@ public class UsuarioService {
      */
     public List<Usuario> findAll() {
         return usuarioRepository.findAll();
+    }
+
+    /**
+     * Busca um único usuário pelo ID.
+     * Retorna Optional vazio se não encontrado — o Controller decide o que fazer.
+     */
+    public Optional<Usuario> findById(Long id) {
+        return usuarioRepository.findById(id);
     }
 
     /**
